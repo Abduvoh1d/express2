@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Foydalanuvchi qoshish</h1>
+    <form action="">
+        <input type="text" placeholder="Ism kiriting!" id="name">
+        <input type="number" placeholder="Yosh kiriting!" id="age">
+        <button type="submit">OK</button>
+    </form>
+
+    <script>
+        const form = document.querySelector("form")
+        const nameInput = document.querySelector("#name")
+        const ageInput = document.querySelector("#age")
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault()
+
+            if (nameInput.value && ageInput.value) {
+                const name = nameInput.value
+                const age = ageInput.value
+
+                try {
+                    const res = await fetch("http://localhost:4200/users", {
+                        method: "POST",
+                        headers: {
+                            "Content-type": "application/json"
+                        },
+                        body: JSON.stringify({ name, age })
+                    })
+
+                    const data = await res.json(res)
+                    console.log(data);
+
+                } catch (error) {
+                    console.log(error);
+                }
+            }
+        })
+    </script>
+</body>
+
+</html>
